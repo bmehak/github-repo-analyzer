@@ -10,12 +10,20 @@ const app = express();
 
 connectDB();
 
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://github-repo-analyzer-mu.vercel.app",
+];
+
 app.use(
   cors({
-    origin: [
-      "http://localhost:3000",
-      "https://github-repo-analyzer-mu.vercel.app/",
-    ],
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true,
   })
 );
